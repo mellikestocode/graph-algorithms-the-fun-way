@@ -5,6 +5,11 @@ class Edge:
         self.from_node: int = from_node
         self.to_node: int = to_node
         self.weight: float = weight
+    
+    def __str__(self):
+        return f"Edge({self.from_node}->{self.to_node}, w={self.weight})"
+
+    __repr__ = __str__
 
 class Node:
     def __init__(self, index: int, label=None):
@@ -13,7 +18,13 @@ class Node:
         self.label: str = label
 
     def __str__(self):
-        return f"{self.index}"
+        # represent node with its index and neighbor list (sorted)
+        if self.edges:
+            neighbors = sorted(self.edges.keys())
+            return f"Node({self.index}, edges={neighbors})"
+        return f"Node({self.index})"
+    
+    __repr__ = __str__
     
     def num_edges(self) -> int:
         return len(self.edges)
